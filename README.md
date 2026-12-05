@@ -3,3 +3,4 @@
 
 To-Do List:
 - Rewrite README with exploratory results
+- Answer follow up questions from Eric
