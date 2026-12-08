@@ -6,7 +6,12 @@ main{max-width:880px;margin:auto;padding:clamp(12px,4vw,32px)}h1{font-size:clamp
 p{margin:5px 0 16px}select{font:inherit;padding:4px} .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:18px 0}
 button{font:bold clamp(10px,2vw,18px) system-ui;aspect-ratio:1.25;border:0;border-radius:4px;cursor:pointer;padding:0}
 button:focus-visible,button[aria-pressed=true]{outline:3px solid #ab4725;outline-offset:-3px}
-#legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}.swatch{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border:1px solid #78918b}
+#legend{max-width:600px;margin:18px auto 20px;font-size:13px;font-variant-numeric:tabular-nums}
+.scale-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.swatch{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px;border:1px solid #a6b7b4;border-radius:2px}
+.scale-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:clamp(10px,2.8vw,13px)}
+.band::before{content:"";display:block;height:14px;background:var(--fill);margin-bottom:4px}
+.band:first-child::before{border-radius:4px 0 0 4px}.band:last-child::before{border-radius:0 4px 4px 0}
 #detail{background:white;border-left:4px solid #16695c;padding:12px;margin:16px 0 8px}small{color:#415955}
 </style><main><h1>State cannabis recall records</h1><p id="coverage"></p>
 <label>Shade states by <select id="metric"><option value="records">Product or scope records</option>
@@ -22,12 +27,13 @@ const metric=document.querySelector('#metric'), buttons=[...document.querySelect
 let pinned=null;
 function describe(b){const s=stats[b.dataset.code];return b.dataset.name+(s?' · '+fmt.format(s.records)+' product or scope records · '+fmt.format(s.ids)+' distinct supplied IDs':' · No records in this dataset');}
 function show(b){document.querySelector('#detail').textContent=b?describe(b):'Select or hover over a state to see its counts.';}
-function paint(){for(const b of buttons){const s=stats[b.dataset.code], v=s?s[metric.value]:null;
+function paint(){document.querySelector('#scale-title').textContent=metric.selectedOptions[0].textContent;
+for(const b of buttons){const s=stats[b.dataset.code], v=s?s[metric.value]:null;
 const idx=v===null?0:v<10?1:v<100?2:v<1000?3:v<5000?4:5;
 b.style.background=colors[idx];b.style.color=idx>=4?'white':'#133632';b.title=describe(b);b.setAttribute('aria-label',describe(b));b.setAttribute('aria-pressed',String(b===pinned));}}
 for(const b of buttons){b.onmouseenter=b.onfocus=()=>show(b);b.onmouseleave=()=>show(pinned);
 b.onblur=()=>show(pinned);b.onclick=()=>{pinned=b;paint();show(b);};}
 document.querySelector('#coverage').textContent=fmt.format(Object.values(stats).reduce((n,s)=>n+s.records,0))+' records across '+Object.keys(stats).length+' states with data';
-document.querySelector('#legend').innerHTML=labels.map((s,i)=>'<span><i class="swatch" style="background:'+colors[i]+'"></i>'+s+'</span>').join('');
+document.querySelector('#legend').innerHTML='<div class="scale-head"><strong id="scale-title"></strong><span><i class="swatch" style="background:'+colors[0]+'"></i>No rows in dataset</span></div><div class="scale-bands">'+labels.slice(1).map((label,i)=>'<span class="band" style="--fill:'+colors[i+1]+'">'+label+'</span>').join('')+'</div>';
 metric.onchange=paint;paint();
 </script></html>
