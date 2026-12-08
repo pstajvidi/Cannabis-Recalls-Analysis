@@ -1,8 +1,8 @@
 state_name,total_state_records,contaminant,records,source_ids,pct_of_state_records
 Massachusetts,7571,No recorded tag,0,0,0.0
 Missouri,7563,Microbial,2,2,0.0
-Oklahoma,4877,Pesticide,112,6,2.3
-Nevada,2986,Pesticide,2824,5,94.6
+Oklahoma,4882,Pesticide,113,7,2.3
+Nevada,2987,Pesticide,2825,5,94.6
 California,780,Microbial,141,68,18.1
 Colorado,418,Microbial,284,20,67.9
 Michigan,177,Microbial,20,3,11.3
@@ -10,8 +10,8 @@ Washington,110,Pesticide,100,40,90.9
 New York,93,Heavy Metal,55,1,59.1
 New York,93,Microbial,55,1,59.1
 Ohio,78,No recorded tag,0,0,0.0
+Maine,50,Microbial,35,7,70.0
 New Mexico,50,Pesticide,24,3,48.0
-Maine,48,Microbial,33,7,68.8
 Oregon,36,Pesticide,4,4,11.1
 Mississippi,14,Microbial,13,1,92.9
 Montana,6,No recorded tag,0,0,0.0
