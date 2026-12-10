@@ -135,4 +135,4 @@ If an agency site blocks a request, the collector notebook explains how to save 
 
 ## License and data use
 
-Recall notices are public records published by state regulatory agencies; each row links back to its source via `notice_url` / `product_source`. No license file is currently included in this repository. Add one if you plan to share or reuse the code.
+Recall notices are public records published by state regulatory agencies; each row links back to its source via `notice_url` / `product_source`.
